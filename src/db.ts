@@ -114,6 +114,19 @@ function ensureColumn(
   column: string,
   ddl: string,
 ): void {
+  const allowedTables = new Set(["usage_events", "sessions", "projects", "meta"]);
+  const allowedColumns = new Set([
+    "value_cents",
+    "human_minutes",
+    "work_item",
+    "notes",
+    "conversation_ids_json",
+    "outcome",
+  ]);
+  const allowedDdl = /^[A-Z0-9_ (),]+$/i;
+  if (!allowedTables.has(table) || !allowedColumns.has(column) || !allowedDdl.test(ddl)) {
+    throw new Error(`Refusing unsafe schema change: ${table}.${column}`);
+  }
   const cols = db.prepare(`PRAGMA table_info(${table})`).all() as {
     name: string;
   }[];
