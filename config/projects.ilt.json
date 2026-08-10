@@ -1,0 +1,57 @@
+[
+  {
+    "id": "unattributed",
+    "tier": "ops",
+    "label": "Unattributed (quarantine)"
+  },
+  {
+    "id": "inbox-zero",
+    "tier": "P0",
+    "label": "Secure Unified Inbox"
+  },
+  {
+    "id": "local-growth",
+    "tier": "P0",
+    "label": "Local Growth / WP landlord"
+  },
+  {
+    "id": "portfolio-board",
+    "tier": "P0",
+    "label": "Portfolio Board"
+  },
+  {
+    "id": "ai-huddle",
+    "tier": "P1",
+    "label": "AI Huddle"
+  },
+  {
+    "id": "call-shield-ai",
+    "tier": "P1",
+    "label": "Call Shield AI"
+  },
+  {
+    "id": "nightly-journal",
+    "tier": "P1",
+    "label": "Nightly Journal"
+  },
+  {
+    "id": "hire-verify",
+    "tier": "P2",
+    "label": "Hire Verify"
+  },
+  {
+    "id": "scrub-shield",
+    "tier": "P2",
+    "label": "Scrub Shield"
+  },
+  {
+    "id": "cursor-ops",
+    "tier": "ops",
+    "label": "Cursor ops / control plane"
+  },
+  {
+    "id": "ai-burn",
+    "tier": "ops",
+    "label": "AI burn meter"
+  }
+]

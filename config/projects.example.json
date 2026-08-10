@@ -1,0 +1,17 @@
+[
+  {
+    "id": "unattributed",
+    "tier": "ops",
+    "label": "Unattributed (quarantine)"
+  },
+  {
+    "id": "ops",
+    "tier": "ops",
+    "label": "Operations / control plane"
+  },
+  {
+    "id": "example-app",
+    "tier": "P0",
+    "label": "Example application"
+  }
+]

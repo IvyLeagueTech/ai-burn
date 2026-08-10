@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>ai-burn — local usage dashboard</title>
+    <link rel="stylesheet" href="/fonts/plex-sans/latin-400.css" />
+    <link rel="stylesheet" href="/fonts/plex-sans/latin-500.css" />
+    <link rel="stylesheet" href="/fonts/plex-sans/latin-600.css" />
+    <link rel="stylesheet" href="/fonts/plex-mono/latin-400.css" />
+    <link rel="stylesheet" href="/fonts/plex-mono/latin-500.css" />
+    <link rel="stylesheet" href="/dash.css" />
+  </head>
+  <body class="min-h-full">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 px-8 pb-2 pt-7 sm:flex-row sm:items-end">
+      <div>
+        <h1 class="m-0 text-3xl font-semibold tracking-tight text-ink">ai-burn</h1>
+        <p class="mt-1 text-muted">Local time + token meter</p>
+      </div>
+      <form id="range" class="flex flex-wrap items-end gap-2.5">
+        <fieldset class="m-0 flex flex-wrap items-end gap-2.5 border-0 p-0">
+          <legend class="mb-1 w-full p-0 text-xs text-muted">Date window</legend>
+          <label class="field text-xs text-muted" for="days">Days to show</label>
+          <select class="control" name="days" id="days">
+            <option value="7">7 days</option>
+            <option value="30" selected>30 days</option>
+            <option value="90">90 days</option>
+            <option value="365">365 days</option>
+          </select>
+          <button class="btn" type="submit">Refresh metrics</button>
+        </fieldset>
+      </form>
+    </header>
+
+    <main id="main" class="mx-auto max-w-5xl px-8 pb-12 pt-2">
+      <p id="status" class="status font-mono text-sm text-muted" role="status" aria-live="polite">
+        Loading…
+      </p>
+      <p id="form-error" class="mb-3 border-2 border-danger bg-danger-bg px-3 py-2.5 text-sm text-danger" role="alert" hidden></p>
+
+      <section class="mb-6 mt-4 grid grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-3" aria-label="Key metrics" id="kpis"></section>
+
+      <section class="mb-7" aria-labelledby="chart-title">
+        <h2 id="chart-title" class="mb-2 text-base font-semibold">Tokens by day</h2>
+        <p id="chart-help" class="mb-2.5 text-sm text-muted">
+          Visual bars mirror the data table below. Prefer the table with a screen reader.
+        </p>
+        <div id="chart" class="mb-3 flex h-44 items-end gap-0.5 overflow-x-auto border-y border-line py-3" aria-hidden="true"></div>
+        <div id="chart-table" class="overflow-x-auto"></div>
+      </section>
+
+      <div class="mb-7 grid grid-cols-1 gap-7 md:grid-cols-2">
+        <section aria-labelledby="models-title">
+          <h2 id="models-title" class="mb-2 text-base font-semibold">By model</h2>
+          <div id="models" class="overflow-x-auto"></div>
+        </section>
+        <section aria-labelledby="projects-title">
+          <h2 id="projects-title" class="mb-2 text-base font-semibold">By project</h2>
+          <div id="projects" class="overflow-x-auto"></div>
+        </section>
+      </div>
+
+      <section class="mb-7" aria-labelledby="manage-title">
+        <h2 id="manage-title" class="mb-3 text-base font-semibold">Manage</h2>
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-[1.2fr_1fr_0.9fr]">
+          <form id="csv-form" aria-describedby="csv-help">
+            <fieldset class="m-0 flex flex-col gap-2.5 border-0 border-t border-line p-0 pt-3">
+              <legend class="mb-1 p-0 font-semibold">Import Cursor usage CSV</legend>
+              <p id="csv-help" class="m-0 text-sm text-muted">
+                Export from cursor.com/dashboard/usage. Max 50&nbsp;MB. Local ingest only.
+              </p>
+              <label class="field" for="csv">CSV file</label>
+              <input class="control" id="csv" name="file" type="file" accept=".csv,text/csv" required aria-required="true" />
+              <label class="field" for="csv-project">Default project (optional)</label>
+              <input class="control" id="csv-project" name="project" type="text" autocomplete="off" spellcheck="false" />
+              <button class="btn" type="submit">Ingest CSV</button>
+            </fieldset>
+          </form>
+
+          <form id="session-form">
+            <fieldset class="m-0 flex flex-col gap-2.5 border-0 border-t border-line p-0 pt-3">
+              <legend class="mb-1 p-0 font-semibold">Session envelope</legend>
+              <label class="field" for="session-project">Project ID</label>
+              <input class="control" id="session-project" name="projectId" required aria-required="true" autocomplete="off" spellcheck="false" />
+              <label class="field" for="session-work">Work item</label>
+              <input class="control" id="session-work" name="workItem" type="text" />
+              <label class="field" for="session-minutes">Human minutes (when ending)</label>
+              <input class="control" id="session-minutes" name="humanMinutes" type="number" min="0" step="1" inputmode="numeric" />
+              <div class="flex flex-wrap gap-2">
+                <button class="btn" type="submit" name="action" value="start">Start session</button>
+                <button class="btn-ghost" type="submit" name="action" value="end">End session</button>
+              </div>
+            </fieldset>
+          </form>
+
+          <aside class="border-t border-line pt-3 font-mono text-xs leading-relaxed text-muted break-all" id="meta" aria-label="Local paths and projection"></aside>
+        </div>
+      </section>
+
+      <section aria-labelledby="sessions-title">
+        <h2 id="sessions-title" class="mb-2 text-base font-semibold">Recent sessions</h2>
+        <div id="sessions" class="overflow-x-auto"></div>
+      </section>
+    </main>
+
+    <footer class="mx-auto max-w-5xl px-8 pb-10 text-sm text-muted">
+      <p>
+        Local-only on 127.0.0.1. Data stays in your SQLite DB. Not a hosted service.
+      </p>
+    </footer>
+    <script src="/dash.js" type="module"></script>
+  </body>
+</html>
