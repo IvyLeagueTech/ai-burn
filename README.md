@@ -1,10 +1,12 @@
 # ai-burn
 
-**Status:** `0.1.0-alpha.0` (2026-08-10)
+**Status:** `0.1.0-alpha.0` (2026-08-10) · [GitHub](https://github.com/IvyLeagueTech/ai-burn)
 
 Local meter for **human time**, **agent sessions**, and **LLM token/$ burn**.
 
 Built for **solo / personal Cursor plans** first. Team Admin API ingest is optional (Enterprise only) — you do **not** need Teams.
+
+Package name on npm (when published): `@ivyleaguetech/ai-burn` (bare `ai-burn` is taken). CLI binary stays `ai-burn`.
 
 ## Quick start
 
@@ -15,6 +17,7 @@ bun run src/cli.ts projects install example   # or: ilt
 bun run dash                                  # http://127.0.0.1:8787
 ```
 
+Clone: `git clone https://github.com/IvyLeagueTech/ai-burn.git`
 ## Dashboard (local)
 
 ```bash

@@ -24,3 +24,5 @@ All notable changes to this project are documented in this file.
 - Playwright + axe dashboard e2e (`bun run test:a11y`)
 - `novalidate` + skip-target `tabindex` so custom a11y errors work
 - npm `files` allowlist; CLI Admin ingest gate; invalid-field chrome
+- Public GitHub: `IvyLeagueTech/ai-burn`
+- Package rename to `@ivyleaguetech/ai-burn` (bare `ai-burn` taken on npm)

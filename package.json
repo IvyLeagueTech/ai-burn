@@ -1,10 +1,21 @@
 {
-  "name": "ai-burn",
+  "name": "@ivyleaguetech/ai-burn",
   "version": "0.1.0-alpha.0",
   "private": false,
   "type": "module",
   "description": "Local meter for human time, agent sessions, and LLM token/$ burn (Cursor CSV-first)",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IvyLeagueTech/ai-burn.git"
+  },
+  "bugs": {
+    "url": "https://github.com/IvyLeagueTech/ai-burn/issues"
+  },
+  "homepage": "https://github.com/IvyLeagueTech/ai-burn#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "LICENSE",
     "README.md",
@@ -34,7 +45,8 @@
     "typecheck": "tsc --noEmit",
     "test": "bun test",
     "test:e2e": "playwright test",
-    "test:a11y": "playwright test"
+    "test:a11y": "playwright test",
+    "prepack": "bun run build:css"
   },
   "engines": {
     "bun": ">=1.1.0"
