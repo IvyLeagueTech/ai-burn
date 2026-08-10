@@ -12,5 +12,6 @@ dist/
 test-results/
 playwright-report/
 blob-report/
+.tmp-vo-review/
 *.csv
 !fixtures/*.csv
