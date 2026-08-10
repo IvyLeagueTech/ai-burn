@@ -35,7 +35,7 @@
       </form>
     </header>
 
-    <main id="main" class="mx-auto max-w-5xl px-8 pb-12 pt-2">
+    <main id="main" class="mx-auto max-w-5xl px-8 pb-12 pt-2" tabindex="-1">
       <p id="status" class="status font-mono text-sm text-muted" role="status" aria-live="polite">
         Loading…
       </p>
@@ -72,7 +72,7 @@
       <section class="mb-7" aria-labelledby="manage-title">
         <h2 id="manage-title" class="mb-3 text-base font-semibold">Manage</h2>
         <div class="grid grid-cols-1 gap-5 lg:grid-cols-[1.2fr_1fr_0.9fr]">
-          <form id="csv-form" aria-describedby="csv-help">
+          <form id="csv-form" aria-describedby="csv-help" novalidate>
             <fieldset class="m-0 flex flex-col gap-2.5 border-0 border-t border-line p-0 pt-3">
               <legend class="mb-1 p-0 font-semibold">Import Cursor usage CSV</legend>
               <p id="csv-help" class="m-0 text-sm text-muted">
@@ -86,7 +86,7 @@
             </fieldset>
           </form>
 
-          <form id="session-form">
+          <form id="session-form" novalidate>
             <fieldset class="m-0 flex flex-col gap-2.5 border-0 border-t border-line p-0 pt-3">
               <legend class="mb-1 p-0 font-semibold">Session envelope</legend>
               <label class="field" for="session-project">Project ID</label>

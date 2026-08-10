@@ -5,6 +5,20 @@
   "type": "module",
   "description": "Local meter for human time, agent sessions, and LLM token/$ burn (Cursor CSV-first)",
   "license": "MIT",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "package.json",
+    "tsconfig.json",
+    "src/**/*",
+    "config/projects.example.json",
+    "fixtures/sample-usage.csv",
+    "docs/SHIP.md",
+    "docs/AUDIT-ADA-VIBE.md"
+  ],
   "bin": {
     "ai-burn": "./src/cli.ts"
   },
@@ -18,12 +32,16 @@
     "ingest:cursor": "bun run src/cli.ts ingest cursor",
     "ingest:csv": "bun run src/cli.ts ingest csv",
     "typecheck": "tsc --noEmit",
-    "test": "bun test"
+    "test": "bun test",
+    "test:e2e": "playwright test",
+    "test:a11y": "playwright test"
   },
   "engines": {
     "bun": ">=1.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.12.1",
+    "@playwright/test": "^1.62.1",
     "@tailwindcss/cli": "^4.3.3",
     "@types/bun": "^1.3.14",
     "tailwindcss": "^4.3.3",

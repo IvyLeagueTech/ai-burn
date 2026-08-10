@@ -228,6 +228,15 @@ async function main(): Promise<void> {
           `Unknown ingest source: ${sub ?? "(none)"} (try: cursor | csv)`,
         );
       }
+      if (process.env.AI_BURN_ALLOW_ADMIN_INGEST !== "1") {
+        throw new Error(
+          [
+            "Admin API ingest is gated (Enterprise Team Admin key required).",
+            "Personal/Pro: use `ai-burn ingest csv <export.csv>` instead.",
+            "Enterprise: set AI_BURN_ALLOW_ADMIN_INGEST=1 and retry.",
+          ].join("\n"),
+        );
+      }
       const days = Number(flag(rest, "--days") ?? "7");
       const dryRun = has(rest, "--dry-run");
       const result = await ingestCursor(db, { days, dryRun });

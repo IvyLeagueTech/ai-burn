@@ -11,41 +11,42 @@ gauntlet: docs/GAUNTLET-2026-08-10.md
 ## Scope
 Local dashboard UI: `src/dash/public/*`, `src/dash/input.css`, `src/dash/server.ts`.
 
-## Gauntlet pass (2026-08-10) — fixed
+## Verdict (mint gate)
 
-| Sev | ID | Issue | Commit |
-|---|---|---|---|
-| high | G-ADA-1 / 1.4.11 | `--color-line` non-text contrast | `3be25c1` |
-| medium | G-ADA-2,3 / 3.3.1 · 4.1.2 | API errors unbound / alert far from forms | `8cb59ab` |
-| medium | G-ADA-4 / 1.3.2 | KPI value before label | `1e6df68` |
-| low | G-ADA-5,6 | chart `aria-describedby` + caption echo | `5ec35ab` |
+**PASS** — axe serious/critical = 0 (`bun run test:a11y`); keyboard smoke green; prior gauntlet highs/mediums fixed.
 
-## Earlier pass (fixed before alpha)
+VoiceOver remains **optional** human smoke (not a code blocker for local alpha).
 
-| Sev | ID | Issue | Fix |
-|---|---|---|---|
-| high | 1.3.1 / 2.4.6 | Brand was `<p>`, no document `h1` | `<h1>` |
-| high | 1.1.1 | Chart was `role=img` bars with only `title` | Visual bars `aria-hidden`; data table |
-| high | 3.3.1 / 3.3.2 | Errors only in status; weak labels | `#form-error` + fieldsets |
-| medium | 1.4.3 | Muted gray may undershoot AA | Darkened tokens |
-| medium | 1.4.1 | Warn KPI used color alone | “(high)” text |
-| medium | 2.4.7 | Focus / ghost chrome | borders + focus outline |
-| low | 2.3.3 | Gradients always on | `prefers-reduced-motion` |
+## Runtime evidence
 
-## Manual AT still needed
-- VoiceOver pass on Refresh / CSV ingest / Start+End session
-- Keyboard-only tab order through manage forms
-- Playwright + axe CI (deferred)
-
-# Anti-vibe / security (gauntlet)
-
-| ID | Issue | Commit |
+| Check | Command | Result |
 |---|---|---|
-| G-NV-1 | `escapeHtml` missing `'` | `5ec35ab` (with G-ADA-5/6) |
-| G-NV-2 | Admin ingest scripts look ready on Pro | `f4560d4` |
-| G-NV-3 | `private: true` vs OSS | `95346c7` |
-| G-NV-5 | Localhost trust model underspecified | `91e3adb` |
-| G-NV-6 | `ensureColumn` dynamic SQL | `a23be76` |
+| Static HTML contract | `bun test tests/dash-a11y.test.ts` | pass |
+| axe WCAG 2a/2aa/22aa | `bun run test:a11y` | no serious/critical |
+| Keyboard / skip / error focus | same e2e | pass |
 
-## Verdict
-**PASS_WITH_RISKS** for local operator tool after gauntlet fixes. Automated axe CI and VoiceOver smoke remain `needs_you`.
+## Gauntlet + follow-up fixes
+
+| ID | Issue | Notes |
+|---|---|---|
+| G-ADA-1…6 | contrast, errors, KPI order, chart | landed earlier |
+| skip target | `#main` focusable | `tabindex="-1"` |
+| custom errors | native constraint blocked JS path | `novalidate` on Manage forms |
+| invalid chrome | sighted cue | `.control[aria-invalid="true"]` border |
+
+## Manual AT (optional)
+
+- VoiceOver: Refresh / CSV ingest / Start+End session
+
+# Anti-vibe / security
+
+| Item | State |
+|---|---|
+| Localhost bind + SECURITY.md | OK |
+| Admin ingest gate (shell + CLI) | `AI_BURN_ALLOW_ADMIN_INGEST=1` |
+| npm `files` allowlist | no ILT dogfood profile in tarball |
+| Tailwind standard (no Plus) | clean |
+| Ops: rotate terminal-exposed API key | **needs_you** |
+
+## Not a certification
+Engineering evidence only — not ADA/WCAG certification or lawsuit-proof claim.

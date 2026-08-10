@@ -16,5 +16,11 @@ All notable changes to this project are documented in this file.
 ### Known limits (alpha)
 - No Enterprise → no live Admin API poll; CSV export is the token source of truth
 - CSV has no conversation→project join; attribution is manual / session-based
-- Playwright + axe CI and VoiceOver smoke still follow-up
+- Admin API ingest gated behind `AI_BURN_ALLOW_ADMIN_INGEST=1`
+- VoiceOver smoke optional (axe + keyboard e2e covered)
 - Not published to npm / GitHub until founder pushes a remote
+
+### Changed (same day follow-up)
+- Playwright + axe dashboard e2e (`bun run test:a11y`)
+- `novalidate` + skip-target `tabindex` so custom a11y errors work
+- npm `files` allowlist; CLI Admin ingest gate; invalid-field chrome

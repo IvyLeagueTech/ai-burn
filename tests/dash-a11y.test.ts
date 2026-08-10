@@ -26,6 +26,8 @@ describe("dashboard a11y contract", () => {
     expect(html).toContain('id="session-project"');
     expect(html).toContain('for="days"');
     expect(html).toContain('id="days"');
+    expect(html).toContain("novalidate");
+    expect(html).toContain('tabindex="-1"');
     expect(html).not.toContain("placeholder=");
   });
 

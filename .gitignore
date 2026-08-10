@@ -9,5 +9,8 @@ data/
 dist/
 .coverage/
 .cursor-fleet/
+test-results/
+playwright-report/
+blob-report/
 *.csv
 !fixtures/*.csv
