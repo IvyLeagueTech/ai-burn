@@ -15,9 +15,19 @@ function tokensLabel(n) {
   return fmt(n);
 }
 
-function setError(message) {
+function clearInvalidMarkers() {
+  for (const el of document.querySelectorAll('[aria-invalid="true"]')) {
+    el.removeAttribute("aria-invalid");
+    if (el.getAttribute("aria-describedby") === "form-error") {
+      el.removeAttribute("aria-describedby");
+    }
+  }
+}
+
+function setError(message, focusEl = null) {
   const el = document.getElementById("form-error");
   if (!el) return;
+  clearInvalidMarkers();
   if (!message) {
     el.hidden = true;
     el.textContent = "";
@@ -25,6 +35,13 @@ function setError(message) {
   }
   el.hidden = false;
   el.textContent = message;
+  if (focusEl) {
+    focusEl.setAttribute("aria-invalid", "true");
+    focusEl.setAttribute("aria-describedby", "form-error");
+    focusEl.focus();
+  } else {
+    el.focus();
+  }
 }
 
 async function load(days) {
@@ -134,7 +151,7 @@ function render(data) {
 }
 
 function kpi(label, value, warn = false) {
-  return `<div class="kpi${warn ? " kpi-warn" : ""}"><div class="kpi-value text-[1.45rem] font-semibold tabular-nums">${escapeHtml(String(value))}</div><div class="mt-0.5 text-sm text-muted">${escapeHtml(label)}</div></div>`;
+  return `<div class="kpi${warn ? " kpi-warn" : ""}"><div class="mt-0.5 text-sm text-muted">${escapeHtml(label)}</div><div class="kpi-value text-[1.45rem] font-semibold tabular-nums">${escapeHtml(String(value))}</div></div>`;
 }
 
 function table(caption, headers, rows) {
@@ -186,13 +203,11 @@ document.getElementById("csv-form")?.addEventListener("submit", async (e) => {
   const project = document.getElementById("csv-project").value.trim();
   const file = fileInput.files?.[0];
   if (!file) {
-    setError("Choose a CSV file before ingesting.");
-    fileInput.focus();
+    setError("Choose a CSV file before ingesting.", fileInput);
     return;
   }
   if (file.size > 50 * 1024 * 1024) {
-    setError("CSV is larger than 50 MB.");
-    fileInput.focus();
+    setError("CSV is larger than 50 MB.", fileInput);
     return;
   }
   const body = new FormData();
@@ -202,7 +217,12 @@ document.getElementById("csv-form")?.addEventListener("submit", async (e) => {
   const res = await fetch("/api/ingest/csv", { method: "POST", body });
   const json = await res.json();
   if (!res.ok) {
-    setError(json.error ?? "Ingest failed");
+    const projectInput = document.getElementById("csv-project");
+    const focusTarget =
+      /project/i.test(String(json.error ?? "")) && projectInput
+        ? projectInput
+        : fileInput;
+    setError(json.error ?? "Ingest failed", focusTarget);
     if (status) status.textContent = "Ingest failed";
     return;
   }
@@ -221,8 +241,7 @@ document.getElementById("session-form")?.addEventListener("submit", async (e) =>
   const status = document.getElementById("status");
   const projectId = String(fd.get("projectId") || "").trim();
   if (action === "start" && !projectId) {
-    setError("Project ID is required to start a session.");
-    document.getElementById("session-project").focus();
+    setError("Project ID is required to start a session.", document.getElementById("session-project"));
     return;
   }
   const res = await fetch("/api/session", {
@@ -239,7 +258,12 @@ document.getElementById("session-form")?.addEventListener("submit", async (e) =>
   });
   const json = await res.json();
   if (!res.ok) {
-    setError(json.error ?? "Session update failed");
+    const errText = String(json.error ?? "Session update failed");
+    let focusTarget = document.getElementById("session-project");
+    if (/minutes/i.test(errText)) {
+      focusTarget = document.getElementById("session-minutes");
+    }
+    setError(errText, focusTarget);
     if (status) status.textContent = "Session update failed";
     return;
   }
