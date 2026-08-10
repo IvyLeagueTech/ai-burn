@@ -91,7 +91,7 @@ function render(data) {
   }
   if (chartTable) {
     chartTable.innerHTML = table(
-      "Tokens by day",
+      "Daily totals",
       ["Day", "Events", "Tokens", "On-demand $"],
       days.map((d) => [
         d.day,
@@ -99,6 +99,7 @@ function render(data) {
         tokensLabel(Number(d.tokens)),
         money(Number(d.chargedUsd)),
       ]),
+      { describedBy: "chart-help" },
     );
   }
 
@@ -154,10 +155,13 @@ function kpi(label, value, warn = false) {
   return `<div class="kpi${warn ? " kpi-warn" : ""}"><div class="mt-0.5 text-sm text-muted">${escapeHtml(label)}</div><div class="kpi-value text-[1.45rem] font-semibold tabular-nums">${escapeHtml(String(value))}</div></div>`;
 }
 
-function table(caption, headers, rows) {
+function table(caption, headers, rows, opts = {}) {
   if (!rows.length) {
     return `<p class="font-mono text-sm text-muted">No rows in this window.</p>`;
   }
+  const describedBy = opts.describedBy
+    ? ` aria-describedby="${escapeHtml(opts.describedBy)}"`
+    : "";
   const head = headers
     .map((h, i) => `<th scope="col" class="${i ? "num" : ""}">${escapeHtml(h)}</th>`)
     .join("");
@@ -174,7 +178,7 @@ function table(caption, headers, rows) {
           .join("")}</tr>`,
     )
     .join("");
-  return `<table class="data-table"><caption>${escapeHtml(caption)}</caption><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+  return `<table class="data-table"${describedBy}><caption>${escapeHtml(caption)}</caption><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
 }
 
 function escapeHtml(s) {
