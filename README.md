@@ -22,9 +22,11 @@ bun run dash
 # → http://127.0.0.1:8787
 ```
 
-KPIs, tokens-by-day, models/projects, CSV upload, session start/end. Localhost only. OSS-safe fonts (IBM Plex via Fontsource) — no Tailwind Plus.
+KPIs, tokens-by-day, models/projects, CSV upload, session start/end. Localhost only.
 
-ADA + anti-vibe notes: [`docs/AUDIT-ADA-VIBE.md`](docs/AUDIT-ADA-VIBE.md).
+**UI stack:** open [Tailwind CSS v4](https://tailwindcss.com) + IBM Plex via Fontsource. This OSS tree does **not** redistribute Tailwind Plus / Catalyst (licensed templates stay out of the published package).
+
+ADA + anti-vibe notes: [`docs/AUDIT-ADA-VIBE.md`](docs/AUDIT-ADA-VIBE.md). Persona gauntlet: [`docs/GAUNTLET-2026-08-10.md`](docs/GAUNTLET-2026-08-10.md).
 
 ## Personal plan (CLI)
 
