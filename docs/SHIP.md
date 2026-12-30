@@ -16,10 +16,9 @@
 
 ## Mint checklist (founder)
 
-1. Rotate any Cursor API key that may have appeared in shell history / chat transcripts
-2. ~~`gh repo create` + push~~ Done
-3. Optional: create npm org `@ivyleaguetech` → `npm publish` (scoped; bare `ai-burn` taken)
-4. Optional: weekly CSV reminder (launchd calendar — not Admin API)
+1. ~~`gh repo create` + push~~ Done
+2. Optional: create npm org `@ivyleaguetech` → `npm publish` (scoped; bare `ai-burn` taken)
+3. Optional: weekly CSV reminder (launchd calendar — not Admin API)
 
 ## After alpha
 

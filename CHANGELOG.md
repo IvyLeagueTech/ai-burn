@@ -18,7 +18,7 @@ All notable changes to this project are documented in this file.
 - CSV has no conversation→project join; attribution is manual / session-based
 - Admin API ingest gated behind `AI_BURN_ALLOW_ADMIN_INGEST=1`
 - VoiceOver smoke optional (axe + keyboard e2e covered)
-- Not published to npm / GitHub until founder pushes a remote
+- Not published to npm yet
 
 ### Changed (same day follow-up)
 - Playwright + axe dashboard e2e (`bun run test:a11y`)

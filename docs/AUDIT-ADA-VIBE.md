@@ -46,7 +46,6 @@ VoiceOver remains **optional** human smoke (not a code blocker for local alpha).
 | Admin ingest gate (shell + CLI) | `AI_BURN_ALLOW_ADMIN_INGEST=1` |
 | npm `files` allowlist | no ILT dogfood profile in tarball |
 | Tailwind standard (no Plus) | clean |
-| Ops: rotate terminal-exposed API key | **needs_you** |
 
 ## Not a certification
 Engineering evidence only — not ADA/WCAG certification or lawsuit-proof claim.
